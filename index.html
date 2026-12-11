@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Killer : le jeu des missions secrètes, gratuit sur téléphone</title>
+<meta name="description" content="Entre les prénoms, envoie à chacun sa mission secrète, et la partie commence. Jeu du Killer gratuit pour Noël, le réveillon ou un anniversaire, sans application à installer.">
+<meta property="og:title" content="Le Killer : une mission secrète t'attend"><meta property="og:description" content="Chut. Ouvre ce lien tout seul et ne le montre à personne."><meta property="og:type" content="website"><meta property="og:image" content="https://6etoiles-live.github.io/killer/apercu.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://6etoiles-live.github.io/killer/"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://6etoiles-live.github.io/killer/">
+<link rel="icon" href="marque.svg">
+<style>
+@font-face{font-family:Bagel;src:url(BagelFatOne-latin.woff2)}@font-face{font-family:Andika;src:url(Andika-400-latin.woff2);font-weight:400}@font-face{font-family:Andika;src:url(Andika-700-latin.woff2);font-weight:700}
+:root{--rose:#e5007e;--bleu:#0066b3;--noir:#1d1d1b;--jaune:#ffd83d}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font:400 18px/1.45 Andika,Verdana,sans-serif;color:var(--noir);background-color:var(--bleu);background-image:radial-gradient(rgba(255,255,255,.15) 2px,transparent 2.4px);background-size:20px 20px}
+body.secret{background-color:#2b1a5a}
+main{max-width:560px;margin:0 auto;padding:22px 16px 60px}
+h1,h2{font-family:Bagel,Andika,sans-serif;font-weight:400;line-height:1;margin:0}h1{font-size:clamp(46px,14vw,72px);color:#fff}h1 b{font-weight:400;color:var(--jaune)}h2{font-size:28px}
+.chapo{color:#fff;font-size:19px;margin:14px 0 22px}.bloc{background:#fff;border-radius:22px;padding:22px 20px;margin-bottom:16px}
+label{font-weight:700;display:block}.aide{font-size:16px;margin:2px 0 12px}
+form.ajout{display:flex;gap:8px}input{flex:1;min-width:0;font:inherit;padding:12px 14px;border:3px solid var(--bleu);border-radius:14px}
+button,.bouton{font:700 18px/1.2 Andika,sans-serif;border:0;border-radius:14px;padding:14px 18px;background:var(--rose);color:#fff;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+button.bleu,.bouton.bleu{background:var(--bleu)}button.clair{background:#fff;color:var(--noir);border:3px solid var(--noir);padding:11px 15px}.grand{width:100%;font:400 25px/1.1 Bagel,sans-serif;padding:18px}
+button:focus-visible,a:focus-visible,input:focus-visible{box-shadow:0 0 0 7px var(--noir);outline:4px solid var(--jaune);outline-offset:2px}button:disabled{background:#767676;cursor:default}
+ul{list-style:none;margin:14px 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}li.p{background:#e6f1fa;border-radius:12px;display:flex;align-items:center;padding-left:14px;font-weight:700}li.p button{background:none;color:var(--noir);padding:10px 13px}
+li.j{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-top:2px solid #e2e2e2;padding:10px 0 2px;font-weight:700}li.j span{flex:1 1 100%;min-width:0;overflow-wrap:anywhere}li.j button{flex:none;padding:12px 14px}li.j.fait button:not(.bleu){background:#1b7f4b}
+.msg{font-weight:700;min-height:26px;margin:8px 0}ol{padding-left:24px;margin:10px 0 0}ol li{margin-bottom:8px}.mission{font:400 clamp(32px,9vw,44px)/1.05 Bagel,sans-serif;margin:10px 0 0;color:var(--rose);overflow-wrap:anywhere}.petit{font-size:16px}
+.pied{color:#fff;font-size:16px}.pied a{color:#fff}.etsy{background:var(--jaune)}.etsy h2{margin-bottom:8px}[hidden]{display:none!important}
+</style></head><body><main id="app"></main>
+<script>
+const MISSIONS=["Faire dire « pamplemousse » à ta cible.","Lui faire tenir ton téléphone pendant que tu fais autre chose.","Lui faire goûter quelque chose dans ton assiette.","Lui faire raconter le dernier rêve dont elle se souvient.","Lui faire dire l'heure à voix haute.","Lui faire prononcer le nom d'un pays d'Amérique du Sud.","Lui faire chanter au moins une ligne d'une chanson.","Lui faire ramasser un objet que tu as fait tomber.","Lui faire prendre une photo de toi.","Lui faire dire « c'est pas faux ».","Lui faire imiter un animal.","Lui faire nommer trois fromages.","Lui faire avouer son plat le plus raté en cuisine.","Lui faire compter jusqu'à dix dans une langue étrangère.","Lui faire te servir à boire (eau, jus, ce que tu veux).","Lui faire donner son signe astrologique."];
+const ETSY="https://lesfaussespistes.etsy.com/fr/listing/4626061681/jeu-killer-a-imprimer-60-missions",MAX=12,MIN=4;
+const app=document.getElementById("app");
+const h=(t,a={},...e)=>{const n=document.createElement(t);for(const k in a)k.startsWith("on")?n.addEventListener(k.slice(2),a[k]):k==="text"?n.textContent=a[k].replace(/ ([:;!?»])/g,"\u00a0$1").replace(/« /g,"«\u00a0"):n.setAttribute(k,a[k]);n.append(...e.flat().filter(x=>x!=null));return n};
+const alea=n=>{const t=new Uint32Array(1),m=Math.floor(4294967296/n)*n;do crypto.getRandomValues(t);while(t[0]>=m);return t[0]%n};
+const melange=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=alea(i+1);[l[i],l[j]]=[l[j],l[i]]}return l};
+const coder=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const decoder=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))));
+const lien=({n,c,m},j={n,c,m})=>location.origin+location.pathname+"#m="+coder(j);
+let S={noms:[],partie:null};try{const x=JSON.parse(localStorage.getItem("killer"));if(x&&Array.isArray(x.noms))S=x}catch{}
+const garder=()=>{try{localStorage.setItem("killer",JSON.stringify(S))}catch{}};
+const regle=()=>h("div",{class:"bloc"},h("h2",{text:"La règle"}),h("ol",{},["Chacun reçoit une cible et une mission, en secret.","Fais faire ta mission à ta cible sans qu'elle se doute du piège.","Réussi ? Elle est éliminée et t'envoie son lien : sa cible et sa mission deviennent les tiennes.","Si elle devine le piège à voix haute, attends quinze minutes avant de réessayer.","Le dernier en jeu gagne."].map(t=>h("li",{text:t}))));
+const etsy=(titre)=>h("div",{class:"bloc etsy"},h("h2",{text:titre}),h("p",{text:"La version papier : 60 missions différentes à découper, jusqu'à 40 joueurs, et le tableau des éliminations. Un PDF à imprimer chez toi, moins de 10 €."}),h("a",{class:"bouton",href:ETSY,target:"_blank",rel:"noopener",text:"Voir le kit sur Etsy"}));
+const pied=()=>h("p",{class:"pied"},"Un jeu Les Fausses Pistes. Les prénoms voyagent dans les liens, nous n'enregistrons rien.");
+async function partager(j,li){let copie=false;const t=j.n+", une mission secrète t'attend. Ouvre ce lien sans le montrer à personne :",u=lien(j);
+  try{if(navigator.share&&matchMedia("(pointer:coarse)").matches)await navigator.share({text:t,url:u});else{await navigator.clipboard.writeText(t+" "+u);copie=true}}
+  catch(e){if(e.name==="AbortError")return;if(prompt("Copie ce lien et envoie-le à "+j.n,u)===null)return}
+  j.ok=1;garder();li.classList.add("fait");li.querySelector("button").textContent=copie?"Lien copié":"Envoyé"}
+function accueil(msg=""){document.body.className="";
+  const champ=h("input",{id:"nom",placeholder:"Prénom",maxlength:"24",autocomplete:"off",autocapitalize:"words"}),m=h("p",{class:"msg",role:"status",text:msg});
+  const ajouter=e=>{e.preventDefault();const n=champ.value.trim().replace(/\s+/g," ");if(!n)return;
+    if(S.noms.some(x=>x.toLowerCase()===n.toLowerCase())){m.textContent="Ce prénom y est déjà : ajoute une initiale.";return}
+    if(S.noms.length>=MAX){m.textContent=MAX+" joueurs au plus ici. Pour un grand groupe, prends la version papier.";return}
+    S.noms.push(n);garder();accueil();document.getElementById("nom").focus()};
+  const lancer=()=>{if(champ.value.trim()){ajouter({preventDefault(){}});return}const c=melange(S.noms),ms=melange(MISSIONS);S.partie=S.noms.map(n=>({n,c:c[(c.indexOf(n)+1)%c.length],m:ms[S.noms.indexOf(n)]}));garder();liste();scrollTo(0,0)};
+  app.replaceChildren(h("h1",{},"Le ",h("b",{text:"Killer"})),h("p",{class:"chapo",text:"Entre les prénoms. Chacun reçoit sur son téléphone une cible et une mission secrète. La partie dure toute la soirée, et personne ne sait qui le vise."}),
+   h("div",{class:"bloc"},h("label",{for:"nom",text:"Qui joue ce soir ?"}),h("p",{class:"aide",text:"De "+MIN+" à "+MAX+" joueurs, toi compris."}),h("form",{class:"ajout",onsubmit:ajouter},champ,h("button",{class:"bleu",text:"Ajouter"})),
+    h("ul",{},S.noms.map((n,i)=>h("li",{class:"p"},n,h("button",{"aria-label":"Retirer "+n,text:"×",onclick:()=>{S.noms.splice(i,1);garder();accueil()}})))),m,
+    (()=>{const b=h("button",{class:"grand",text:S.noms.length<MIN?"Encore "+(MIN-S.noms.length)+" joueur"+(MIN-S.noms.length>1?"s":""):"Distribuer les missions",onclick:lancer});b.disabled=S.noms.length<MIN;return b})()),
+   regle(),etsy("Plus de "+MAX+" invités ?"),pied())}
+function liste(){document.body.className="";
+  app.replaceChildren(h("h1",{},"À toi ",h("b",{text:"d'envoyer"})),h("p",{class:"chapo",text:"Envoie à chacun son lien, en privé. Tu joues aussi : touche « C'est moi » à côté de ton prénom."}),
+   h("div",{class:"bloc"},h("ul",{},S.partie.map(j=>{const li=h("li",{class:j.ok?"j fait":"j"},h("span",{text:j.n}));li.append(h("button",{text:j.ok?"Envoyé":"Envoyer le lien",onclick:()=>partager(j,li)}),h("button",{class:"bleu","aria-label":"C'est moi, "+j.n,text:"C'est moi",onclick:()=>{if(confirm("Tu es bien "+j.n+" ? Sinon, tu gâches la surprise."))location.hash=lien(j).split("#")[1]}}));return li})),
+    h("button",{class:"clair",text:"Refaire une partie",onclick:()=>{if(confirm("Les missions déjà envoyées ne compteront plus. Continuer ?")){S.partie=null;garder();accueil()}}})),regle(),etsy("Envie d'un jeu sur table ?"),pied())}
+function secret(j){document.body.className="secret";const b=h("div",{class:"bloc",hidden:""},h("p",{class:"petit",text:"Ta cible"}),h("p",{class:"mission",text:j.c}),h("p",{class:"petit",style:"margin-top:22px",text:"Ta mission"}),h("h2",{text:j.m}),h("p",{class:"petit",text:"Éliminé ? Envoie ce lien à celui qui t'a eu : il reprend ta cible et ta mission."}));
+  const bt=h("button",{class:"grand","aria-expanded":"false",text:"Voir ma mission",onclick:()=>{b.hidden=!b.hidden;bt.setAttribute("aria-expanded",String(!b.hidden));bt.textContent=b.hidden?"Voir ma mission":"Cacher ma mission"}});
+  app.replaceChildren(h("h1",{},"Chut, ",h("b",{text:j.n})),h("p",{class:"chapo",text:"Tu joues au Killer ce soir. Vérifie que personne ne regarde ton écran. Si tu viens d'éliminer "+j.n+", sa mission est maintenant la tienne."}),bt,h("div",{style:"height:16px"}),b,regle(),
+   h("div",{class:"bloc"},h("h2",{text:"À ton tour d'organiser ?"}),h("p",{text:"C'est gratuit et il n'y a rien à installer."}),h("button",{class:"bleu",text:"Créer ma partie",onclick:()=>{history.pushState(0,"",location.pathname);page();scrollTo(0,0)}})),etsy("Le Killer sur papier"),pied());scrollTo(0,0)}
+function page(){const x=location.hash.match(/^#m=(.+)/);if(x){try{const j=decoder(x[1]);if([j.n,j.c,j.m].every(v=>typeof v==="string"&&v&&v.length<200))return secret(j)}catch{}if(S.partie)return liste();return accueil("Ce lien est incomplet : redemande-le à l'organisateur.")}S.partie?liste():accueil()}
+addEventListener("hashchange",page);addEventListener("popstate",page);page();
+</script></body></html>
