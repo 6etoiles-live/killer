@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Vos cartes du Killer avec les prénoms</title><link rel="icon" href="../marque.svg">
+<style>
+@font-face{font-family:Bagel;src:url(../BagelFatOne-latin.woff2)}@font-face{font-family:Andika;src:url(../Andika-400-latin.woff2);font-weight:400}@font-face{font-family:Andika;src:url(../Andika-700-latin.woff2);font-weight:700}
+:root{--rose:#e5007e;--bleu:#0066b3;--noir:#1d1d1b;--jaune:#ffd83d}
+*{box-sizing:border-box}body{margin:0;font:400 18px/1.45 Andika,Verdana,sans-serif;color:var(--noir)}
+h1,h2{font-family:Bagel,Andika,sans-serif;font-weight:400;line-height:1.05;margin:0}
+@media screen{body{min-height:100vh;background:var(--bleu)}#papier{display:none}
+main{max-width:640px;margin:0 auto;padding:26px 16px 60px}h1{font-size:clamp(38px,10vw,58px);color:#fff}.chapo{color:#fff;font-size:19px;margin:14px 0 22px}
+.bloc{background:#fff;border-radius:22px;padding:22px 20px;margin-bottom:16px}h2{font-size:27px;margin-bottom:8px}
+label.t{font-weight:700;display:block}.aide{font-size:16px;margin:2px 0 8px}
+input[type=text],textarea{width:100%;font:inherit;padding:12px 14px;border:3px solid var(--bleu);border-radius:14px;margin-bottom:16px}textarea{min-height:250px;resize:vertical}
+.coche{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px}.coche input{width:22px;height:22px;flex:none;margin-top:3px}
+button{width:100%;font:400 24px/1.1 Bagel,sans-serif;border:0;border-radius:14px;padding:18px;background:var(--rose);color:#fff;cursor:pointer}
+button.clair{background:#fff;color:var(--noir);border:3px solid var(--noir);font:700 18px/1.2 Andika,sans-serif;padding:13px;margin-top:10px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px solid var(--jaune);box-shadow:0 0 0 7px var(--noir)}
+.msg{font-weight:700;margin:10px 0 0}ol{padding-left:24px;margin:8px 0 0}li{margin-bottom:8px}.pied{color:#fff;font-size:16px}[hidden]{display:none!important}#titre{outline:0}}
+@media print{main{display:none}@page{margin:10mm}body{font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.feuille{width:190mm;break-after:page;display:grid;grid-template-columns:93mm 93mm;gap:5mm 4mm}.feuille:last-child{break-after:auto}
+.carte{height:123mm;border:.4mm dashed #777;break-inside:avoid;display:grid;grid-template-rows:repeat(3,41mm)}
+.pan{display:flex;flex-direction:column;justify-content:center;text-align:center;padding:3mm 6mm;overflow:hidden;min-width:0}
+.pan+.pan{border-top:.3mm dotted #999}
+.pan small{font-size:9pt;color:#333}.couv{background:#e5007e;color:#fff}.couv small{color:#fff;font-size:10.5pt}.carte:nth-child(4n+2) .couv,.carte:nth-child(4n+3) .couv{background:#0066b3}
+.nom{font-family:Bagel,Andika;font-size:24pt;line-height:1.05;overflow-wrap:anywhere}.nom.long{font-size:16pt}.mi{font-size:12pt;line-height:1.25;font-weight:700;margin-top:1.5mm}.secret .nom{color:#e5007e}
+.page{width:190mm;break-before:page}.page h2{font-size:24pt;color:#e5007e;margin-bottom:3mm}table{border-collapse:collapse;width:100%;font-size:10.5pt;margin-top:3mm}th,td{border:.3mm solid #999;text-align:left;padding:1mm 2mm;overflow-wrap:anywhere}th{background:#0066b3;color:#fff}td:first-child{width:45mm;font-weight:700}tr{break-inside:avoid}}
+</style></head><body>
+<main><h1>Vos cartes, avec les prénoms</h1><p class="chapo">Merci pour votre achat. Tapez la liste de vos invités : le tirage au sort se fait tout seul, il ne reste qu'à imprimer, découper et plier.</p>
+<form class="bloc" id="f"><label class="t" for="fete">Le nom de la fête</label><p class="aide">Il s'imprime sur chaque carte. Facultatif.</p><input type="text" id="fete" maxlength="40" placeholder="Les 40 ans de Paul" autocomplete="off">
+<label class="t" for="noms">Les joueurs</label><p class="aide">Un prénom par ligne, de 4 à 40 joueurs. Deux Julie ? Ajoutez une initiale.</p><textarea id="noms" spellcheck="false" placeholder="Camille&#10;Nadia&#10;Julie M.&#10;Papi"></textarea>
+<label class="coche"><input type="checkbox" id="sol"><span>Imprimer aussi la feuille de secours, avec toutes les cibles (utile si une carte se perd, mais elle révèle tout)</span></label>
+<button>Tirer au sort</button><p class="msg" id="msg" role="status"></p></form>
+<section class="bloc" id="pret" hidden><h2 id="titre" tabindex="-1"></h2><p id="resume"></p><button type="button" id="imp">Imprimer les cartes</button><button type="button" class="clair" id="re">Refaire le tirage</button></section>
+<section class="bloc"><h2>Comment faire</h2><ol><li>Imprimez à 100 %, en noir et blanc ou en couleur. Vous jouez aussi ? Ne regardez pas l'aperçu, et faites découper et plier par quelqu'un qui ne joue pas.</li><li>Coupez sur les tirets, puis pliez chaque carte en accordéon sur les pointillés : le prénom devant, la mission cachée au milieu.</li><li>Donnez à chacun la carte à son prénom. La règle complète est dans votre PDF.</li></ol></section>
+<p class="pied">Les prénoms restent dans votre navigateur, rien ne nous est envoyé. Si la page ne s'imprime pas depuis une application, ouvrez-la dans Safari ou Chrome. Usage privé.</p></main>
+<div id="papier"></div>
+<script>
+const MISSIONS=["Faire dire « pamplemousse » à ta cible.", "Lui faire tenir ton téléphone pendant que tu fais autre chose.", "Lui faire goûter quelque chose dans ton assiette.", "Lui faire raconter le dernier rêve dont elle se souvient.", "Lui faire dire l'heure à voix haute.", "Lui faire faire un check, un tope là ou une poignée de main improvisée.", "Lui faire prononcer le nom d'un pays d'Amérique du Sud.", "Lui faire chanter au moins une ligne d'une chanson.", "Lui faire ramasser un objet que tu as fait tomber.", "Lui faire prendre une photo de toi.", "Lui faire mettre un vêtement ou un accessoire qui t'appartient.", "Lui faire dire « c'est pas faux ».", "Lui faire imiter un animal.", "Lui faire épeler son nom de famille.", "Lui faire donner la recette d'un plat.", "Lui faire nommer trois fromages.", "Lui faire lire à voix haute un texte que tu lui tends (étiquette, menu, message).", "Lui faire avouer son plat le plus raté en cuisine.", "Lui faire dire le prénom de son premier animal de compagnie, ou dire qu'elle n'en a jamais eu.", "Lui faire faire un compliment à quelqu'un d'autre que toi.", "Lui faire compter jusqu'à dix dans une langue étrangère.", "Lui faire te servir à boire (eau, jus, ce que tu veux).", "Lui faire faire un nœud, une tresse ou un pliage.", "Lui faire donner son signe astrologique.", "Lui faire dire « incroyable » deux fois dans la même conversation.", "Lui faire te prêter un stylo.", "Lui faire juger ta tenue avec une note sur dix.", "Lui faire retrouver une photo précise dans son téléphone.", "Lui faire mimer son métier ou ses études.", "Lui faire dire le nom d'un film de Disney.", "Lui faire changer de place ou de chaise.", "Lui faire jouer à pierre, feuille, ciseaux.", "Lui faire tenir une assiette ou un plat pendant dix secondes.", "Lui faire te dire où elle part en vacances cette année.", "Lui faire chuchoter quelque chose à ton oreille.", "Lui faire dire bonjour dans une autre langue que le français.", "Lui faire te montrer son fond d'écran de téléphone.", "Lui faire choisir la prochaine musique.", "Lui faire dessiner quelque chose sur une serviette en papier.", "Lui faire raconter comment elle a rencontré la personne qui reçoit ce soir.", "Lui faire citer une réplique de film culte.", "Lui faire te recoiffer, réajuster ton col ou enlever un fil sur ta veste.", "Lui faire prononcer le mot « girafe ».", "Lui faire dire son plus grand talent inutile.", "Lui faire faire un vœu à voix haute.", "Lui faire te donner un conseil de lecture, de série ou de podcast.", "Lui faire deviner ton âge.", "Lui faire tirer une carte ou un papier que tu lui présentes.", "Lui faire utiliser le mot « néanmoins ».", "Lui faire tenir la porte pour toi.", "Lui faire avouer la dernière fois qu'elle a pleuré devant un film.", "Lui faire te montrer un tour de magie, une acrobatie ou un talent de soirée.", "Lui faire dire le nom d'un joueur de football.", "Lui faire trinquer avec toi, quel que soit le contenu du verre.", "Lui faire choisir entre deux objets que tu caches dans tes mains.", "Lui faire se lever pour aller chercher quelque chose pour toi.", "Lui faire te dire le nom de sa rue d'enfance.", "Lui faire poser une question à un autre invité à ta place.", "Lui faire faire un selfie avec toi.", "Lui faire dire « à tes souhaits » ou « à tes amours »."];
+const $=i=>document.getElementById(i),MIN=4,MAX=40;
+const h=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+const alea=n=>{const t=new Uint32Array(1),m=Math.floor(4294967296/n)*n;do crypto.getRandomValues(t);while(t[0]>=m);return t[0]%n};
+const melange=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=alea(i+1);[l[i],l[j]]=[l[j],l[i]]}return l};
+const lire=()=>$("noms").value.split(/[\n,;]/).map(x=>x.trim().replace(/\s+/g," ")).filter(Boolean);
+let T=null;
+const garder=()=>{try{localStorage.setItem("killer-cartes",JSON.stringify({fete:$("fete").value,noms:$("noms").value,sol:$("sol").checked,T}))}catch{}};
+const nom=x=>h("div",x.length>14?"nom long":"nom",x);
+function tirer(){const l=lire(),vus=new Map();
+  for(const x of l){const k=x.toLocaleLowerCase("fr");if(x.length>28)return dire("« "+x+" » est trop long : 28 lettres au plus.");if(vus.has(k))return dire("« "+x+" » est là deux fois : ajoutez une initiale.");vus.set(k,1)}
+  if(l.length<MIN)return dire("Il faut au moins "+MIN+" joueurs.");if(l.length>MAX)return dire("40 joueurs au plus : vous en avez "+l.length+".");
+  const c=melange(l),ms=melange(MISSIONS);T=l.map((n,i)=>({n,c:c[(c.indexOf(n)+1)%c.length],m:ms[i]}));dire("");garder();montrer(1)}
+const dire=t=>{$("msg").textContent=t;if(t){T=null;$("pret").hidden=true;garder()}};
+function montrer(aller){$("pret").hidden=false;const t=Math.ceil(T.length/30),p=Math.ceil(T.length/4)+t+($("sol").checked?t:0);$("titre").textContent="Vos "+T.length+" cartes sont prêtes";$("resume").textContent="Environ "+p+" pages : les cartes"+($("sol").checked?", la liste des joueurs et la feuille de secours.":" et la liste des joueurs.")+" Le tirage reste secret à l'écran.";if(aller){$("titre").focus();$("pret").scrollIntoView({block:"center"})}}
+function composer(){const P=$("papier");P.replaceChildren();if(!T){P.append(h("p","","Cliquez d'abord sur « Tirer au sort »."));return}const fete=$("fete").value.trim();
+  for(let k=0;k<T.length;k+=4){const f=h("div","feuille");for(const j of T.slice(k,k+4)){const c=h("div","carte"),a=h("div","pan couv"),b=h("div","pan secret"),d=h("div","pan");
+    a.append(h("small","",fete||"Le Killer de la soirée"),nom(j.n),h("small","","Ouvre en secret"));
+    b.append(h("small","","Ta cible"),nom(j.c),h("div","mi",j.m));
+    d.append(h("small","","Piège ta cible sans qu'elle s'en doute. Réussi ? Elle te donne sa carte : sa cible et sa mission deviennent les tiennes. Le dernier en jeu gagne."));
+    c.append(a,b,d);f.append(c)}P.append(f)}
+  const tab=(titre,sous,cols,rows)=>{const p=h("div","page"),t=h("table"),r=h("tr");p.append(h("h2","",titre),h("div","",sous));cols.forEach(x=>r.append(h("th","",x)));t.append(r);rows.forEach(l=>{const q=h("tr");l.forEach(x=>q.append(h("td","",x)));t.append(q)});p.append(t);P.append(p)};
+  const tri=[...T].sort((a,b)=>a.n.localeCompare(b.n,"fr",{numeric:true}));
+  tab("Qui est encore en jeu ?","À afficher. On note l'heure et le nom du tueur à chaque élimination.",["Joueur","Éliminé à","Par"],tri.map(j=>[j.n,"",""]));
+  if($("sol").checked)tab("Feuille de secours","Elle révèle tout : à garder cachée.",["Joueur","Sa cible","Sa mission"],tri.map(j=>[j.n,j.c,j.m]))}
+$("f").addEventListener("submit",e=>{e.preventDefault();tirer()});$("re").addEventListener("click",tirer);$("imp").addEventListener("click",()=>{composer();print()});
+addEventListener("beforeprint",composer);$("sol").addEventListener("change",()=>{garder();if(T)montrer()});$("fete").addEventListener("input",garder);
+$("noms").addEventListener("input",()=>{T=null;$("pret").hidden=true;garder()});
+try{const x=JSON.parse(localStorage.getItem("killer-cartes"));if(x){$("fete").value=x.fete||"";$("noms").value=x.noms||"";$("sol").checked=!!x.sol;if(Array.isArray(x.T)&&x.T.length>=MIN){T=x.T;montrer()}}}catch{}
+</script></body></html>
