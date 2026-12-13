@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google-site-verification" content="ehOhFAAM-IRotphjOWgSfUh6bzP345p4vBha7mXBLYI">
+<title>Bingo du Nouvel An gratuit à imprimer ou sur téléphone, jeu de réveillon</title>
+<meta name="description" content="Un bingo du réveillon gratuit, en français : chaque invité reçoit sa grille sur son téléphone, ou vous imprimez des grilles toutes différentes. On coche les scènes de la soirée, quatre cases alignées et on crie « Bonne année ! ».">
+<meta property="og:title" content="Le bingo du réveillon, gratuit"><meta property="og:description" content="Une grille par invité, sur téléphone ou sur papier. Quatre cases alignées : « Bonne année ! »"><meta property="og:type" content="website"><meta property="og:url" content="https://6etoiles-live.github.io/killer/bingo-nouvel-an/"><link rel="canonical" href="https://6etoiles-live.github.io/killer/bingo-nouvel-an/">
+<link rel="icon" href="../marque.svg">
+<style>
+@font-face{font-family:Bagel;src:url(../BagelFatOne-latin.woff2)}@font-face{font-family:Andika;src:url(../Andika-400-latin.woff2);font-weight:400}@font-face{font-family:Andika;src:url(../Andika-700-latin.woff2);font-weight:700}
+:root{--rose:#e5007e;--bleu:#0066b3;--noir:#1d1d1b;--jaune:#ffd83d;--nuit:#1b1446}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font:400 18px/1.45 Andika,Verdana,sans-serif;color:var(--noir);background-color:var(--nuit);background-image:radial-gradient(rgba(255,216,61,.22) 2px,transparent 2.4px);background-size:22px 22px}
+main{max-width:600px;margin:0 auto;padding:22px 16px 60px}
+h1,h2{font-family:Bagel,Andika,sans-serif;font-weight:400;line-height:1;margin:0}h1{font-size:clamp(44px,13vw,70px);color:#fff}h1 b{font-weight:400;color:var(--jaune)}h2{font-size:27px;margin-bottom:10px}
+.chapo{color:#fff;font-size:19px;margin:14px 0 22px}.bloc{background:#fff;border-radius:22px;padding:22px 20px;margin-bottom:16px}
+button,.bouton{font:700 18px/1.2 Andika,sans-serif;border:0;border-radius:14px;padding:14px 18px;background:var(--rose);color:#fff;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+button.bleu,.bouton.bleu{background:var(--bleu)}button.clair{background:#fff;color:var(--noir);border:3px solid var(--noir);padding:11px 15px}
+button:focus-visible,a:focus-visible{box-shadow:0 0 0 7px var(--noir);outline:4px solid var(--jaune);outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.grille{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.grille button{background:#fff;color:var(--noir);border:3px solid var(--bleu);border-radius:12px;padding:8px 5px;min-height:92px;font:400 15px/1.2 Andika,sans-serif;position:relative;cursor:pointer}
+.grille button[aria-pressed=true]{background:var(--jaune);border-color:var(--rose)}
+.grille button[aria-pressed=true]::after{content:"";position:absolute;inset:8px;border:4px solid var(--rose);border-radius:50%;opacity:.55}
+.gagne{display:none;font:400 34px/1 Bagel,sans-serif;color:var(--rose);text-align:center;margin:16px 0 4px}.gagne.vu{display:block}
+ol,ul{padding-left:22px;margin:6px 0}li{margin:5px 0}
+.etsy{border:4px solid var(--rose)}.petit{font-size:15px;color:#555}
+footer{color:#fff;font-size:15px;text-align:center;margin-top:24px}footer a{color:#fff}
+#impression{display:none}
+@media (max-width:380px){.grille button{font-size:13px;min-height:84px}}
+@media print{
+ @page{size:A4;margin:12mm}
+ body{background:#fff}main{display:none}#impression{display:block}
+ .feuille{break-after:page;display:flex;flex-direction:column;gap:12mm;height:272mm}
+ .feuille:last-child{break-after:auto}
+ .pg{flex:1;display:flex;flex-direction:column;border:0}
+ .pg .tete{display:flex;align-items:baseline;gap:4mm;margin:0 0 2mm;font-size:10pt}
+ .pg .tete b{font:400 19pt Bagel,sans-serif;color:var(--rose)}
+ .pg .g{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);border:2px solid var(--bleu)}
+ .pg .g div{border:1px solid var(--bleu);display:flex;align-items:center;justify-content:center;text-align:center;padding:2mm;font-size:11pt;line-height:1.2}
+ .pg p{font-size:9pt;margin:2mm 0 0;color:#333}
+ .coupe{border-top:1px dashed #999}
+}
+</style></head><body>
+<main>
+<h1>Le bingo du <b>réveillon</b></h1>
+<p class="chapo">Gratuit, en français, sans application. Chaque invité ouvre cette page sur son téléphone et reçoit sa propre grille. Ou bien vous imprimez des grilles toutes différentes.</p>
+
+<section class="bloc" aria-labelledby="t-grille">
+<h2 id="t-grille">Ta grille</h2>
+<p class="petit">Touche une case dès que la scène se produit pendant la soirée.</p>
+<div class="grille" id="grille"></div>
+<p class="gagne" id="gagne" role="status" aria-live="polite"></p>
+<div class="actions"><button class="clair" id="autre" type="button">Une autre grille</button><button class="bleu" id="imprimer" type="button">Imprimer 4 grilles différentes</button></div>
+</section>
+
+<section class="bloc" aria-labelledby="t-regle">
+<h2 id="t-regle">La règle</h2>
+<ol>
+<li>Chaque invité a sa grille : les mêmes scènes, placées autrement.</li>
+<li>On coche une case dès que la scène arrive, à n'importe quel moment de la soirée.</li>
+<li>Quatre cases alignées (ligne, colonne ou diagonale) : on crie « Bonne année ! », même s'il n'est pas minuit.</li>
+<li>La partie continue ensuite jusqu'à la première grille complète.</li>
+</ol>
+<p class="petit">La grille reste sur le téléphone tant qu'on ne demande pas « Une autre grille ».</p>
+</section>
+
+<section class="bloc etsy" aria-labelledby="t-kit">
+<h2 id="t-kit">Le kit complet du Nouvel An</h2>
+<p>Ce bingo gratuit utilise 16 scènes. La version à imprimer en compte 32, réparties sur 20 grilles toutes différentes, et le kit ajoute un quiz des traditions par équipes, des cartes « Qui de nous ? », des défis pour patienter jusqu'à minuit et une feuille de prédictions à rouvrir au prochain réveillon.</p>
+<p>C'est un PDF en français : vous le téléchargez et l'imprimez chez vous, rien n'est envoyé par la poste.</p>
+<a class="bouton" href="https://lesfaussespistes.etsy.com/fr/listing/4627422692">Voir le kit sur Etsy</a>
+</section>
+
+<section class="bloc" aria-labelledby="t-autre">
+<h2 id="t-autre">Un autre jeu pour la soirée</h2>
+<p>Le Killer : chacun reçoit en secret une mission sur son téléphone. Gratuit aussi.</p>
+<a class="bouton bleu" href="../">Jouer au Killer</a>
+</section>
+<footer>Les Fausses Pistes, jeux de fête à imprimer. <a href="https://lesfaussespistes.etsy.com">La boutique</a></footer>
+</main>
+<div id="impression" aria-hidden="true"></div>
+<script>
+const S=["Quelqu'un souhaite la bonne année avant minuit","On se trompe dans le compte à rebours","Quelqu'un dit « c'est passé vite, cette année »","Un invité arrive en retard","Un téléphone sonne à table","On trinque pour la troisième fois","Quelqu'un bâille avant 23 h","Une photo de groupe où l'un de nous ferme les yeux","Un message « bonne année » arrive avant minuit","Quelqu'un renverse son verre","Quelqu'un parle de son travail","Quelqu'un danse sans musique","Quelqu'un prend le plat en photo avant de manger","On compare les réveillons d'avant","Fou rire général autour de la table","Quelqu'un regarde l'heure et s'écrie « déjà ! »"];
+const CLE="bingo-reveillon-v1";
+const melange=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const LIGNES=[];for(let r=0;r<4;r++){LIGNES.push([0,1,2,3].map(c=>r*4+c));LIGNES.push([0,1,2,3].map(c=>c*4+r))}LIGNES.push([0,5,10,15],[3,6,9,12]);
+let etat;
+try{etat=JSON.parse(localStorage.getItem(CLE))}catch(e){}
+const ok16=a=>Array.isArray(a)&&a.every(i=>Number.isInteger(i)&&i>=0&&i<16);
+if(!etat||!ok16(etat.ordre)||etat.ordre.length!==16||new Set(etat.ordre).size!==16||!ok16(etat.coche))etat={ordre:melange([...Array(16).keys()]),coche:[]};
+etat.coche=[...new Set(etat.coche)];
+const sauve=()=>{try{localStorage.setItem(CLE,JSON.stringify(etat))}catch(e){}};
+const g=document.getElementById("grille"),msg=document.getElementById("gagne");
+const cases=[];
+function construit(){
+ g.innerHTML="";cases.length=0;
+ etat.ordre.forEach((s,pos)=>{const b=document.createElement("button");b.type="button";b.textContent=S[s];
+  b.onclick=()=>{const k=etat.coche.indexOf(pos);if(k<0)etat.coche.push(pos);else etat.coche.splice(k,1);sauve();dessine()};g.appendChild(b);cases.push(b)});
+ dessine();
+}
+function dessine(){
+ cases.forEach((b,pos)=>b.setAttribute("aria-pressed",etat.coche.includes(pos)));
+ const n=LIGNES.filter(l=>l.every(p=>etat.coche.includes(p))).length;
+ msg.textContent=etat.coche.length===16?"Grille complète, bravo !":n?"Bonne année !":"";msg.classList.toggle("vu",!!msg.textContent);
+}
+document.getElementById("autre").onclick=()=>{if(etat.coche.length&&!confirm("Effacer les cases cochées et prendre une autre grille ?"))return;etat={ordre:melange([...Array(16).keys()]),coche:[]};sauve();construit()};
+const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const REGLE="Coche une case dès que la scène se produit. Quatre cases alignées : crie « Bonne année ! ». La partie continue jusqu'à la première grille complète.";
+document.getElementById("imprimer").onclick=()=>{
+ const gr=[];const vues=new Set();while(gr.length<4){const o=melange([...Array(16).keys()]);const k=o.join(",");if(!vues.has(k)){vues.add(k);gr.push(o)}}
+ const une=(o,i)=>`<div class="pg"><p class="tete"><b>Le bingo du réveillon</b><span>Prénom : ............................</span></p><div class="g">${o.map(s=>`<div>${esc(S[s])}</div>`).join("")}</div><p>${REGLE} Grille gratuite des Fausses Pistes.</p></div>`;
+ document.getElementById("impression").innerHTML=`<div class="feuille">${une(gr[0])}<div class="coupe"></div>${une(gr[1])}</div><div class="feuille">${une(gr[2])}<div class="coupe"></div>${une(gr[3])}</div>`;
+ window.print();
+};
+construit();
+</script>
+</body></html>
