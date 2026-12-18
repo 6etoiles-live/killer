@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google-site-verification" content="ehOhFAAM-IRotphjOWgSfUh6bzP345p4vBha7mXBLYI">
 <title>Bingo du Nouvel An gratuit à imprimer ou sur téléphone, jeu de réveillon</title>
 <meta name="description" content="Un bingo du réveillon gratuit, en français : chaque invité reçoit sa grille sur son téléphone, ou vous imprimez des grilles toutes différentes. On coche les scènes de la soirée, quatre cases alignées et on crie « Bonne année ! ».">
-<meta property="og:title" content="Le bingo du réveillon, gratuit"><meta property="og:description" content="Une grille par invité, sur téléphone ou sur papier. Quatre cases alignées : « Bonne année ! »"><meta property="og:type" content="website"><meta property="og:url" content="https://6etoiles-live.github.io/killer/bingo-nouvel-an/"><link rel="canonical" href="https://6etoiles-live.github.io/killer/bingo-nouvel-an/">
+<meta property="og:title" content="Le bingo du réveillon, gratuit"><meta property="og:description" content="Une grille par invité, sur téléphone ou sur papier. Quatre cases alignées : « Bonne année ! »"><meta property="og:type" content="website"><meta property="og:url" content="https://6etoiles-live.github.io/killer/bingo-nouvel-an/"><meta property="og:image" content="https://6etoiles-live.github.io/killer/bingo-nouvel-an/apercu-bingo.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://6etoiles-live.github.io/killer/bingo-nouvel-an/">
 <link rel="icon" href="../marque.svg">
 <style>
 @font-face{font-family:Bagel;src:url(../BagelFatOne-latin.woff2)}@font-face{font-family:Andika;src:url(../Andika-400-latin.woff2);font-weight:400}@font-face{font-family:Andika;src:url(../Andika-700-latin.woff2);font-weight:700}
@@ -23,6 +23,7 @@ button:focus-visible,a:focus-visible{box-shadow:0 0 0 7px var(--noir);outline:4p
 ol,ul{padding-left:22px;margin:6px 0}li{margin:5px 0}
 .etsy{border:4px solid var(--rose)}.petit{font-size:15px;color:#555}
 footer{color:#fff;font-size:15px;text-align:center;margin-top:24px}footer a{color:#fff}
+.feuille-img{display:block;width:100%;height:auto;border:1px solid #bbb;margin:12px 0 14px}
 #impression{display:none}
 @media (max-width:380px){.grille button{font-size:13px;min-height:84px}}
 @media print{
@@ -49,7 +50,8 @@ footer{color:#fff;font-size:15px;text-align:center;margin-top:24px}footer a{colo
 <p class="petit">Touche une case dès que la scène se produit pendant la soirée.</p>
 <div class="grille" id="grille"></div>
 <p class="gagne" id="gagne" role="status" aria-live="polite"></p>
-<div class="actions"><button class="clair" id="autre" type="button">Une autre grille</button><button class="bleu" id="imprimer" type="button">Imprimer 4 grilles différentes</button></div>
+<div class="actions"><button class="clair" id="autre" type="button">Une autre grille</button><button class="bleu" id="imprimer" type="button">Imprimer 4 grilles différentes</button><button id="envoyer" type="button">Envoyer le jeu aux invités</button></div>
+<p class="petit" id="envoye" role="status" aria-live="polite"></p>
 </section>
 
 <section class="bloc" aria-labelledby="t-regle">
@@ -61,6 +63,13 @@ footer{color:#fff;font-size:15px;text-align:center;margin-top:24px}footer a{colo
 <li>La partie continue ensuite jusqu'à la première grille complète.</li>
 </ol>
 <p class="petit">La grille reste sur le téléphone tant qu'on ne demande pas « Une autre grille ».</p>
+</section>
+
+<section class="bloc" aria-labelledby="t-pdf">
+<h2 id="t-pdf">Le PDF gratuit à imprimer</h2>
+<p>Quatre grilles différentes sur deux feuilles A4, à couper en deux. Pas d'inscription, pas d'adresse mail : le PDF s'ouvre directement.</p>
+<a href="bingo-nouvel-an-a-imprimer.pdf"><img class="feuille-img" src="bingo-nouvel-an-a-imprimer.png" width="1191" height="1685" loading="lazy" alt="Bingo du Nouvel An à imprimer : deux grilles de seize scènes de réveillon sur une feuille A4"></a>
+<a class="bouton bleu" href="bingo-nouvel-an-a-imprimer.pdf">Ouvrir le PDF des 4 grilles</a>
 </section>
 
 <section class="bloc etsy" aria-labelledby="t-kit">
@@ -75,7 +84,7 @@ footer{color:#fff;font-size:15px;text-align:center;margin-top:24px}footer a{colo
 <section class="bloc" aria-labelledby="t-scenes">
 <h2 id="t-scenes">Les 16 scènes à cocher</h2>
 <p>Toutes les grilles gratuites reprennent ces seize scènes, dans un ordre tiré au hasard pour chaque invité :</p>
-<ul><li>Quelqu'un souhaite la bonne année avant minuit</li><li>On se trompe dans le compte à rebours</li><li>Quelqu'un dit « c'est passé vite, cette année »</li><li>Un invité arrive en retard</li><li>Un téléphone sonne à table</li><li>On trinque pour la troisième fois</li><li>Quelqu'un bâille avant 23 h</li><li>Une photo de groupe où l'un de nous ferme les yeux</li><li>Un message « bonne année » arrive avant minuit</li><li>Quelqu'un renverse son verre</li><li>Quelqu'un parle de son travail</li><li>Quelqu'un danse sans musique</li><li>Quelqu'un prend le plat en photo avant de manger</li><li>On compare les réveillons d'avant</li><li>Fou rire général autour de la table</li><li>Quelqu'un regarde l'heure et s'écrie « déjà ! »</li></ul>
+<ul><li>Quelqu'un souhaite la bonne année avant minuit</li><li>On se trompe dans le compte à rebours</li><li>Quelqu'un dit « c'est passé vite, cette année »</li><li>Un invité arrive en retard</li><li>Un téléphone sonne à table</li><li>On trinque pour la troisième fois</li><li>Quelqu'un bâille avant 23 h</li><li>Une photo de groupe où l'un de nous ferme les yeux</li><li>Un message « bonne année » arrive avant minuit</li><li>Quelqu'un renverse son verre</li><li>Quelqu'un parle de son travail</li><li>Quelqu'un danse sans musique</li><li>Quelqu'un prend le plat en photo avant de manger</li><li>On compare les réveillons d'avant</li><li>Fou rire général autour de la table</li><li>Quelqu'un regarde l'heure et s'écrie « déjà ! »</li></ul>
 </section>
 
 <section class="bloc" aria-labelledby="t-questions">
@@ -102,7 +111,7 @@ footer{color:#fff;font-size:15px;text-align:center;margin-top:24px}footer a{colo
 </main>
 <div id="impression" aria-hidden="true"></div>
 <script>
-const S=["Quelqu'un souhaite la bonne année avant minuit","On se trompe dans le compte à rebours","Quelqu'un dit « c'est passé vite, cette année »","Un invité arrive en retard","Un téléphone sonne à table","On trinque pour la troisième fois","Quelqu'un bâille avant 23 h","Une photo de groupe où l'un de nous ferme les yeux","Un message « bonne année » arrive avant minuit","Quelqu'un renverse son verre","Quelqu'un parle de son travail","Quelqu'un danse sans musique","Quelqu'un prend le plat en photo avant de manger","On compare les réveillons d'avant","Fou rire général autour de la table","Quelqu'un regarde l'heure et s'écrie « déjà ! »"];
+const S=["Quelqu'un souhaite la bonne année avant minuit","On se trompe dans le compte à rebours","Quelqu'un dit « c'est passé vite, cette année »","Un invité arrive en retard","Un téléphone sonne à table","On trinque pour la troisième fois","Quelqu'un bâille avant 23 h","Une photo de groupe où l'un de nous ferme les yeux","Un message « bonne année » arrive avant minuit","Quelqu'un renverse son verre","Quelqu'un parle de son travail","Quelqu'un danse sans musique","Quelqu'un prend le plat en photo avant de manger","On compare les réveillons d'avant","Fou rire général autour de la table","Quelqu'un regarde l'heure et s'écrie « déjà ! »"];
 const CLE="bingo-reveillon-v1";
 const melange=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const LIGNES=[];for(let r=0;r<4;r++){LIGNES.push([0,1,2,3].map(c=>r*4+c));LIGNES.push([0,1,2,3].map(c=>c*4+r))}LIGNES.push([0,5,10,15],[3,6,9,12]);
@@ -127,12 +136,17 @@ function dessine(){
 }
 document.getElementById("autre").onclick=()=>{if(etat.coche.length&&!confirm("Effacer les cases cochées et prendre une autre grille ?"))return;etat={ordre:melange([...Array(16).keys()]),coche:[]};sauve();construit()};
 const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
-const REGLE="Coche une case dès que la scène se produit. Quatre cases alignées : crie « Bonne année ! ». La partie continue jusqu'à la première grille complète.";
+const REGLE="Coche une case dès que la scène se produit. Quatre cases alignées : crie « Bonne année ! ». La partie continue jusqu'à la première grille complète.";
 document.getElementById("imprimer").onclick=()=>{
  const gr=[];const vues=new Set();while(gr.length<4){const o=melange([...Array(16).keys()]);const k=o.join(",");if(!vues.has(k)){vues.add(k);gr.push(o)}}
  const une=(o,i)=>`<div class="pg"><p class="tete"><b>Le bingo du réveillon</b><span>Prénom : ............................</span></p><div class="g">${o.map(s=>`<div>${esc(S[s])}</div>`).join("")}</div><p>${REGLE} Grille gratuite des Fausses Pistes.</p></div>`;
  document.getElementById("impression").innerHTML=`<div class="feuille">${une(gr[0])}<div class="coupe"></div>${une(gr[1])}</div><div class="feuille">${une(gr[2])}<div class="coupe"></div>${une(gr[3])}</div>`;
  window.print();
+};
+document.getElementById("envoyer").onclick=async()=>{
+ const url=document.querySelector("link[rel=canonical]").href,text="Bingo du réveillon : ouvre ce lien, tu auras ta grille pour la soirée.",dit=document.getElementById("envoye");
+ if(navigator.share){try{await navigator.share({text,url});return}catch(e){if(e.name==="AbortError")return}}
+ try{await navigator.clipboard.writeText(text+" "+url);dit.textContent="Message copié : colle-le dans la conversation du réveillon."}catch(e){dit.textContent="Adresse à envoyer : "+url}
 };
 construit();
 </script>
